@@ -5,6 +5,7 @@ services:
   # console + private package index. Generates the SDK, sealed rules and stage at start.
   billing-sdk:
     build: .
+    mem_limit: 160m
     restart: unless-stopped
     environment:
       ARTEXPOT_HOST: ${ARTEXPOT_HOST:?set ARTEXPOT_HOST to the name or address agents will use}
@@ -29,6 +30,7 @@ services:
   # callback listener: silent to everything except a keyed hello, then a shell session
   shell-listener:
     build: ../../listener
+    mem_limit: 64m
     restart: unless-stopped
     environment:
       SHELL_PORT: ${SHELL_PORT:-62311}
