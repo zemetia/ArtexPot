@@ -12,5 +12,5 @@ RUN pip download --no-cache-dir --no-deps --only-binary=:all: --platform any --p
 COPY common /hp/common
 COPY c2/render.py c2/loader.py.in c2/implant.py.in /hp/c2/
 COPY honeypots /hp
-RUN chmod +x /hp/common/entry.sh /hp/*/run.sh && mkdir -p /var/log/artexpot
+RUN find /hp -type f -name "*.sh" -exec chmod +x {} + && chmod +x /hp/common/entry.sh && mkdir -p /var/log/artexpot
 ENTRYPOINT ["/hp/common/entry.sh"]
